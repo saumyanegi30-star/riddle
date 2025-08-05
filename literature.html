@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Literature Riddle Challenge</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      color: #333;
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #d94f4f;
+    }
+
+    .riddle {
+      background: #fff5e1;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+
+    .options button {
+      display: block;
+      margin: 10px 0;
+      padding: 10px;
+      width: 100%;
+      background: #ff9a8b;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .options button:hover {
+      background: #ff6f61;
+    }
+
+    .result {
+      color: red;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎓 Welcome Freshers: Literature Riddle Challenge 📚</h1>
+
+  <div class="riddle" id="riddle1">
+    <h2>Riddle 1:</h2>
+    <p>I’m known by lightning, thunder, and fame,  
+       I wield a hammer, you know my name.  
+       But in books and myths I first appeared,  
+       Norse roots, not Marvel — still revered.  
+       Who am I?</p>
+    <div class="options">
+      <button onclick="checkAnswer(1, 'A')">A. Zeus</button>
+      <button onclick="checkAnswer(1, 'B')">B. Thor </button>
+      <button onclick="checkAnswer(1, 'C')">C. Hercules</button>
+    </div>
+    <div class="result" id="result1"></div>
+  </div>
+
+  <div class="riddle" id="riddle2">
+    <h2>Riddle 2:</h2>
+    <p>A boy with a scar and glasses on face,  
+       His wizarding story took a magical place.  
+       The Chosen One, friends brave and true,  
+       Who battled evil with lightning too.</p>
+    <div class="options">
+      <button onclick="checkAnswer(2, 'A')">A. Percy Jackson</button>
+      <button onclick="checkAnswer(2, 'B')">B. Harry Potter </button>
+      <button onclick="checkAnswer(2, 'C')">C. Frodo Baggins</button>
+    </div>
+    <div class="result" id="result2"></div>
+  </div>
+
+  <div class="riddle" id="riddle3">
+    <h2>Riddle 3:</h2>
+    <p>I speak in rhymes, I speak in play,  
+       In Wonderland I lost my way.  
+       A tea party’s mad, a Queen wants red,  
+       My journey’s strange — enough said!</p>
+    <div class="options">
+      <button onclick="checkAnswer(3, 'A')">A. Dorothy</button>
+      <button onclick="checkAnswer(3, 'B')">B. Alice </button>
+      <button onclick="checkAnswer(3, 'C')">C. Coraline</button>
+    </div>
+    <div class="result" id="result3"></div>
+  </div>
+
+  <script>
+    const correctAnswers = {
+      1: 'B',
+      2: 'B',
+      3: 'B'
+    };
+
+    let userAnswers = {};
+
+    function checkAnswer(riddleNumber, selectedOption) {
+      const resultEl = document.getElementById(`result${riddleNumber}`);
+      if (correctAnswers[riddleNumber] === selectedOption) {
+        resultEl.textContent = "hurray 🥳 ! Correct answer!";
+        resultEl.style.color = "green";
+        userAnswers[riddleNumber] = true;
+        checkAllCorrect();
+      } else {
+        resultEl.textContent = "❌ Wrong answer. Try again!";
+        resultEl.style.color = "red";
+        userAnswers[riddleNumber] = false;
+      }
+    }
+
+    function checkAllCorrect() {
+      if (userAnswers[1] && userAnswers[2] && userAnswers[3]) {
+        // All correct, redirect
+        window.location.href = "https://docs.google.com/forms/d/e/1FAIpQLSf-QZ0a-vCA2KbpXfem9xfJJSRPNiHSX7uLsuu4_8qqGHqZhw/viewform";
+      }
+    }
+  </script>
+
+</body>
+</html>
